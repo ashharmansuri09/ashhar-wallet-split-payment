@@ -1,5 +1,6 @@
 {
   "name": "ashhar-wallet-split-payment",
+  "packageManager": "pnpm@12.25.1",
   "private": true,
   "scripts": {
     "build": "react-router build",
