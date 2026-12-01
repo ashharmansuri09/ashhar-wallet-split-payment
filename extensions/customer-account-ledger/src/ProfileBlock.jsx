@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from "preact/hooks";
 
 // IMPORTANT: Quick tunnel URLs change on every `shopify app dev` run.
 // Copy the current URL from the terminal (or use your Vercel URL in production).
-const APP_URL = "https://ashhar-wallet-split-payment-iderbmqhd.vercel.app";
+const APP_URL = "https://ashhar-wallet-split-payment.vercel.app/";
 
 export default async () => {
   render(<WalletPassbook />, document.body);

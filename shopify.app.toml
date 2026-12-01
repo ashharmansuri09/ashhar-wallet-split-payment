@@ -1,7 +1,7 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 client_id = "f06fde690dcd59dde73c8743dbc1795b"
-application_url = "https://ashhar-wallet-split-payment-iderbmqhd.vercel.app"
+application_url = "https://ashhar-wallet-split-payment.vercel.app"
 embedded = true
 name = "ashhar-wallet-split-payment"
 
@@ -11,7 +11,7 @@ scopes = "read_customers,read_orders,write_discounts,write_app_proxy,read_produc
 
 
 [app_proxy]
-url = "https://ashhar-wallet-split-payment-iderbmqhd.vercel.app/api/proxy"
+url = "https://ashhar-wallet-split-payment.vercel.app/api/proxy"
 subpath = "wallet"
 prefix = "apps"
 
@@ -78,7 +78,7 @@ api_version = "2026-10"
   query_filter = "product.status:'ACTIVE'"
 
 [auth]
-redirect_urls = [ "https://ashhar-wallet-split-payment-iderbmqhd.vercel.app/api/auth" ]
+redirect_urls = [ "https://ashhar-wallet-split-payment.vercel.app/api/auth" ]
 
 [build]
 automatically_update_urls_on_dev = true
