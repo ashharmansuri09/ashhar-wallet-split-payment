@@ -1,0 +1,69 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model WalletSettings {
+  id                  String   @id @default(cuid())
+  shop                String   @unique
+  cashbackPercent     Int      @default(5)   // Default 5% cashback on paid orders
+  maxRedeemPercent    Int      @default(20)  // Default max 20% of cart payable via wallet
+  isEnabled           Boolean  @default(true)
+  updatedAt           DateTime @updatedAt
+}
+
+model Wallet {
+  id                String              @id @default(cuid())
+  shop              String
+  shopifyCustomerId String              // Numeric customer ID as string e.g. "8492019283"
+  customerEmail     String?
+  customerName      String?
+  balanceCents      Int                 @default(0) // Stored in smallest currency unit (paise/cents)
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  transactions      WalletTransaction[]
+
+  @@unique([shop, shopifyCustomerId])
+}
+
+model WalletTransaction {
+  id             String   @id @default(cuid())
+  walletId       String
+  wallet         Wallet   @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  type           String   // "CREDIT_CASHBACK" | "DEBIT_REDEEM" | "CREDIT_REFUND"
+  amountCents    Int      // Positive integer
+  orderId        String?  // Shopify Order ID for idempotency
+  orderName      String?  // e.g. "#1001"
+  discountCode   String?  // Generated single-use discount code if redeemed
+  note           String?
+  createdAt      DateTime @default(now())
+
+  @@unique([walletId, orderId, type]) // Prevents duplicate webhook cashback/refund for same order
+}
